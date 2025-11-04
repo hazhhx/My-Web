@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Silent Legit & Bypass UID Banner</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;500;700&display=swap');
+  :root{
+    --neon: #b84cff;
+    --neon-secondary: #7f3cff;
+    --bg-primary: linear-gradient(135deg, #460073 0%, #0a0014 50%, #1a0033 100%);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glow: rgba(184, 76, 255, 0.25);
+    --muted: rgba(255,255,255,0.12);
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:var(--bg-primary);
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    position:relative;
+    overflow:auto;
+  }
+
+  body::before{
+    content:'';
+    position:absolute;inset:0;
+    background:
+      radial-gradient(circle at 20% 80%, rgba(184,76,255,0.28) 0%, transparent 45%),
+      radial-gradient(circle at 80% 20%, rgba(127,60,255,0.18) 0%, transparent 45%);
+    z-index:0;
+    filter:blur(12px);
+    opacity:0.9;
+  }
+
+  .container{
+    position:relative;
+    z-index:2;
+    width:min(1200px,95vw);
+    border-radius:20px;
+    overflow:hidden;
+    border:1px solid var(--glass-border);
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    box-shadow:0 8px 50px var(--glow);
+    display:grid;
+    grid-template-rows:auto 1fr auto;
+    min-height:620px;
+  }
+
+  /* Tabs header */
+  .tabs-header{
+    display:flex;
+    gap:0;
+    background:linear-gradient(90deg, rgba(184,76,255,0.06), rgba(127,60,255,0.03));
+    border-bottom:1px solid rgba(184,76,255,0.06);
+    padding:8px;
+  }
+
+  .tab-btn{
+    flex:1;
+    padding:18px 20px;
+    background:none;
+    border:0;
+    color:rgba(255,255,255,0.85);
+    font-family:'Orbitron',sans-serif;
+    font-size:14px;
+    font-weight:700;
+    letter-spacing:1.5px;
+    cursor:pointer;
+    transition:all .25s ease;
+    border-radius:10px;
+    margin:4px;
+  }
+
+  .tab-btn:hover{ color:var(--neon); transform:translateY(-3px) }
+  .tab-btn.active{
+    color:#fff;
+    background:linear-gradient(90deg, rgba(184,76,255,0.14), rgba(127,60,255,0.08));
+    box-shadow:0 6px 20px rgba(184,76,255,0.12);
+  }
+
+  .tab-content{
+    padding:30px;
+    display:none;
+    opacity:0;
+    transform:translateY(8px);
+    transition:all .35s ease;
+  }
+
+  .tab-content.active{
+    display:block;
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  /* Silent tab improved layout */
+  .silent-legit{
+    display:grid;
+    grid-template-columns: 2fr 1fr;
+    gap:28px;
+    align-items:start;
+  }
+
+  .silent-main{
+    background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+    padding:28px;
+    border-radius:14px;
+    border:1px solid rgba(184,76,255,0.04);
+  }
+
+  .silent-header{
+    text-align:left;
+    margin-bottom:18px;
+  }
+
+  .silent-header h1{
+    font-family:'Orbitron',sans-serif;
+    font-size:44px;
+    margin:0 0 6px 0;
+    letter-spacing:3px;
+    color:transparent;
+    background:linear-gradient(90deg,var(--neon),var(--neon-secondary));
+    -webkit-background-clip:text;
+    background-clip:text;
+    text-transform:uppercase;
+  }
+
+  .silent-header .subtitle{
+    font-size:13px;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:1.5px;
+    margin-top:6px;
+  }
+
+  .price-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    gap:16px;
+    margin-top:18px;
+  }
+
+  .price-item{
+    padding:16px;
+    border-radius:12px;
+    background:rgba(0,0,0,0.18);
+    border:1px solid rgba(184,76,255,0.03);
+    transition:all .22s ease;
+    text-align:center;
+  }
+
+  .price-item:hover{ transform:translateY(-6px); box-shadow:0 14px 30px rgba(184,76,255,0.06) }
+
+  .price-term{ font-size:13px; color:rgba(255,255,255,0.9); font-weight:600; margin-bottom:6px }
+  .price-cost{ font-size:20px; font-weight:800; color:var(--neon); letter-spacing:1px }
+
+  .info-panel{
+    padding:20px;
+    border-radius:12px;
+    background:linear-gradient(180deg, rgba(184,76,255,0.04), rgba(127,60,255,0.02));
+    border:1px solid rgba(184,76,255,0.05);
+    min-height:240px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    justify-content:center;
+  }
+
+  .info-title{
+    font-family:'Orbitron',sans-serif;
+    font-size:18px;
+    color:var(--neon);
+    letter-spacing:1.5px;
+  }
+
+  .info-text{ font-size:13px; color:var(--muted); line-height:1.45 }
+
+  .cta-row{ margin-top:8px; display:flex; gap:10px; flex-wrap:wrap }
+  .btn-cta{
+    padding:10px 14px; border-radius:10px; border:0; cursor:pointer;
+    background:linear-gradient(90deg,var(--neon),var(--neon-secondary)); color:#fff; font-weight:700;
+    text-transform:uppercase; font-size:13px;
+  }
+
+  /* Bypass tab */
+  .bypass{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:24px;
+    align-items:start;
+  }
+
+  .bypass-left, .bypass-right{
+    padding:20px;
+    border-radius:12px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+    border:1px solid rgba(184,76,255,0.03);
+  }
+
+  .bypass-left h1, .bypass-right h1{
+    font-family:'Orbitron',sans-serif;
+    margin:0 0 10px 0;
+    font-size:32px;
+    letter-spacing:2px;
+    color:transparent;
+    background:linear-gradient(90deg,var(--neon),var(--neon-secondary));
+    -webkit-background-clip:text;
+  }
+
+  .bypass-price-list{ display:flex; flex-direction:column; gap:12px; margin-top:10px }
+  .bypass-price-item{
+    padding:12px 14px; border-radius:10px; display:flex; justify-content:space-between;
+    align-items:center; background:rgba(0,0,0,0.14); border-left:4px solid var(--neon);
+  }
+
+  .discord-btn{
+    display:inline-block; padding:12px 22px; border-radius:40px; text-decoration:none;
+    background:linear-gradient(90deg,var(--neon),var(--neon-secondary)); color:#fff; font-weight:800;
+    text-align:center; margin-top:12px;
+  }
+
+  .menu-section{
+    display:flex; justify-content:space-between; align-items:center;
+    gap:16px; padding:14px 22px; border-top:1px solid rgba(184,76,255,0.03);
+    background:linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.06));
+  }
+
+  .menu-list{ display:flex; gap:18px; list-style:none; padding:0; margin:0; align-items:center; flex-wrap:wrap }
+  .menu-item{ color:rgba(255,255,255,0.85); font-weight:600; font-size:13px; padding:6px 10px; border-radius:8px }
+  .menu-item:hover{ color:var(--neon); background:rgba(184,76,255,0.04) }
+
+  .contact{ text-align:right; font-size:12px }
+  .contact .phone{ color:var(--neon); font-weight:800; letter-spacing:1px }
+
+  @media (max-width:1024px){
+    .silent-legit{ grid-template-columns:1fr; }
+    .bypass{ grid-template-columns:1fr; }
+    .container{ min-height:unset; }
+  }
+
+  @media (max-width:480px){
+    .tabs-header{ flex-direction:column; padding:8px; }
+    .tab-btn{ margin:6px 0 }
+    .silent-header h1{ font-size:32px }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="tabs-header">
+      <button class="tab-btn active" onclick="switchTab('silent', this)">SILENT LEGIT</button>
+      <button class="tab-btn" onclick="switchTab('bypass', this)">BYPASS UID</button>
+    </div>
+
+    <!-- SILENT -->
+    <div class="tab-content active" id="silent">
+      <div class="silent-legit">
+        <div class="silent-main">
+          <div class="silent-header">
+            <h1>SILENT <span class="gradient-text">LEGIT</span></h1>
+            <div class="subtitle">Price list & quick rent</div>
+          </div>
+
+          <div class="price-grid">
+            <div class="price-item"><div class="price-term">1 NGÀY</div><div class="price-cost">20.000 VND</div></div>
+            <div class="price-item"><div class="price-term">3 NGÀY</div><div class="price-cost">60.000 VND</div></div>
+            <div class="price-item"><div class="price-term">7 NGÀY</div><div class="price-cost">100.000 VND</div></div>
+            <div class="price-item"><div class="price-term">30 NGÀY</div><div class="price-cost">220.000 VND</div></div>
+            <div class="price-item"><div class="price-term">VĨNH VIỄN</div><div class="price-cost">500.000 VND</div></div>
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <div class="info-title">NHẬN CÀY THUÊ</div>
+          <div class="info-text">
+            Dịch vụ cày thuê chuyên nghiệp — giá linh hoạt theo thời gian. Hỗ trợ kèm theo hướng dẫn & backup.
+            <ul style="margin:8px 0 0 18px; color:var(--muted); font-size:13px;">
+              <li>Giá cơ bản: 3k / 1 *</li>
+              <li>Theo giờ: 30k / 1h</li>
+            </ul>
+          </div>
+          <div class="cta-row">
+            <a href="https://guns.lol/lehuy06" target="_blank" class="btn-cta" style="display:inline-block; text-decoration:none;">Liên hệ</a>
+            <button class="btn-cta" style="background:none;border:1px solid rgba(255,255,255,0.05)">Chi tiết</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BYPASS -->
+    <div class="tab-content" id="bypass">
+      <div class="bypass">
+        <div class="bypass-left">
+          <h1>BYPASS <span>UID</span></h1>
+          <p style="margin:6px 0 0 0; color:var(--muted); font-size:13px">UNDETECTED ?</p>
+          <div style="margin-top:12px; color:var(--muted); font-size:13px">General | FAQ? Price Contracts — LehuyStore</div>
+          <div style="margin-top:12px; font-weight:700; color:rgba(255,255,255,0.9)">*_huynguyen0710 owned*</div>
+          <div style="margin-top:12px; font-size:14px; line-height:1.5">
+            After many days of waiting, <strong style="color:var(--neon)">LehuyStore</strong> officially opened the sale of bypass uid. <strong style="color:var(--neon)">100%</strong> does not interfere with the game. You can completely use the <strong>main</strong> account.
+          </div>
+        </div>
+
+        <div class="bypass-right">
+          <h1><span>PRICE</span> LIST:</h1>
+          <div class="bypass-price-list">
+            <div class="bypass-price-item"><div>1 day</div><div style="font-weight:800;color:var(--neon)">15.000 VND</div></div>
+            <div class="bypass-price-item"><div>3 days</div><div style="font-weight:800;color:var(--neon)">40.000 VND</div></div>
+            <div class="bypass-price-item"><div>7 days</div><div style="font-weight:800;color:var(--neon)">80.000 VND</div></div>
+            <div class="bypass-price-item"><div>14 days</div><div style="font-weight:800;color:var(--neon)">160.000 VND</div></div>
+            <div class="bypass-price-item"><div>30 days</div><div style="font-weight:800;color:var(--neon)">250.000 VND</div></div>
+          </div>
+
+          <div style="margin-top:14px; font-size:13px; color:var(--muted)">
+            Good prices, fast service, support, fast activation. All this in nyx cvn.
+          </div>
+
+          <a class="discord-btn" href="https://discord.gg/4hYce2XZTb" target="_blank">Discord.gg|4hYce2XZTb</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-section">
+      <ul class="menu-list">
+        <li class="menu-item">DPI</li>
+        <li class="menu-item">MENU IOS/ADR</li>
+        <li class="menu-item">FakeLag</li>
+        <li class="menu-item">Aimbot</li>
+        <li class="menu-item">REGMOUSE</li>
+        <li class="menu-item">FixLag</li>
+        <li class="menu-item">Cài Win</li>
+      </ul>
+      <div class="contact">
+        <a class="phone" href="Dép Lào 09..//05/17//51/;'53" target="_blank" style="color:var(--neon); font-weight:800; text-decoration:none;">Zalo : 0905175153 </a>
+        <div class="note" style="color:var(--muted)">Designed by hoanganh</div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  function switchTab(tabName, btn){
+    document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    const el = document.getElementById(tabName);
+    if(el) el.classList.add('active');
+    if(btn && btn.classList) btn.classList.add('active');
+  }
+
+  document.addEventListener('keydown', (e)=>{
+    const tabs = Array.from(document.querySelectorAll('.tab-btn'));
+    const activeIndex = tabs.findIndex(t=>t.classList.contains('active'));
+    if(e.key === 'ArrowRight'){
+      const next = tabs[(activeIndex+1)%tabs.length];
+      if(next) switchTab(next.textContent.trim().toLowerCase().includes('bypass') ? 'bypass' : 'silent', next);
+    } else if(e.key === 'ArrowLeft'){
+      const prev = tabs[(activeIndex-1 + tabs.length)%tabs.length];
+      if(prev) switchTab(prev.textContent.trim().toLowerCase().includes('bypass') ? 'bypass' : 'silent', prev);
+    }
+  });
+</script>
+</body>
+</html>
