@@ -55,7 +55,6 @@
     min-height:620px;
   }
 
-  /* Tabs header */
   .tabs-header{
     display:flex;
     gap:0;
@@ -101,7 +100,6 @@
     transform:translateY(0);
   }
 
-  /* Silent tab improved layout */
   .silent-legit{
     display:grid;
     grid-template-columns: 2fr 1fr;
@@ -190,7 +188,6 @@
     text-transform:uppercase; font-size:13px;
   }
 
-  /* Bypass tab */
   .bypass{
     display:grid;
     grid-template-columns:1fr 1fr;
@@ -246,10 +243,62 @@
     .container{ min-height:unset; }
   }
 
+  /* ======= MOBILE UI ======= */
   @media (max-width:480px){
-    .tabs-header{ flex-direction:column; padding:8px; }
-    .tab-btn{ margin:6px 0 }
-    .silent-header h1{ font-size:32px }
+    body {
+      padding: 10px;
+      align-items: flex-start;
+    }
+    .container {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: none;
+      min-height: auto;
+    }
+    .tabs-header {
+      flex-direction: row;
+      justify-content: space-around;
+      padding: 10px;
+      border-bottom: none;
+      background: rgba(184,76,255,0.08);
+    }
+    .tab-btn {
+      font-size: 12px;
+      padding: 10px;
+      letter-spacing: 0.5px;
+    }
+    .silent-legit,
+    .bypass {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .silent-header h1,
+    .bypass-left h1 {
+      font-size: 26px;
+      text-align: center;
+    }
+    .price-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .btn-cta {
+      width: 100%;
+      text-align: center;
+    }
+    .menu-section {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      justify-content: center;
+      gap: 20px;
+      background: rgba(0, 0, 0, 0.65);
+      border-top: 1px solid rgba(184,76,255,0.2);
+      backdrop-filter: blur(10px);
+      z-index: 999;
+      padding: 10px;
+    }
+    .menu-list { display: none; }
+    .contact { display: none; }
   }
 </style>
 </head>
@@ -288,7 +337,7 @@
             </ul>
           </div>
           <div class="cta-row">
-            <a href="https://guns.lol/lehuy06" target="_blank" class="btn-cta" style="display:inline-block; text-decoration:none;">Liên hệ</a>
+            <a href="https://guns.lol/lehuy06" target="_blank" class="btn-cta">Liên hệ</a>
             <button class="btn-cta" style="background:none;border:1px solid rgba(255,255,255,0.05)">Chi tiết</button>
           </div>
         </div>
@@ -319,7 +368,7 @@
           </div>
 
           <div style="margin-top:14px; font-size:13px; color:var(--muted)">
-            Good prices, fast service, support, fast activation. All this in LehuyStore.
+            Good prices, fast service, support, fast activation. All this in nyx cvn.
           </div>
 
           <a class="discord-btn" href="https://discord.gg/4hYce2XZTb" target="_blank">Discord.gg|4hYce2XZTb</a>
