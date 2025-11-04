@@ -202,6 +202,8 @@
     border:1px solid rgba(184,76,255,0.03);
   }
 
+  .bypass-right { padding-bottom: 50px; }
+
   .bypass-left h1, .bypass-right h1{
     font-family:'Orbitron',sans-serif;
     margin:0 0 10px 0;
@@ -218,10 +220,25 @@
     align-items:center; background:rgba(0,0,0,0.14); border-left:4px solid var(--neon);
   }
 
-  .discord-btn{
-    display:inline-block; padding:12px 22px; border-radius:40px; text-decoration:none;
-    background:linear-gradient(90deg,var(--neon),var(--neon-secondary)); color:#fff; font-weight:800;
-    text-align:center; margin-top:12px;
+  /* Nút Discord đẹp hơn và không bị lỗi */
+  .discord-btn {
+    display: inline-block;
+    padding: 14px 26px;
+    border-radius: 50px;
+    text-decoration: none;
+    background: linear-gradient(90deg, #a24bff 0%, #7f3cff 100%);
+    color: #fff;
+    font-weight: 800;
+    text-align: center;
+    margin-top: 20px;
+    box-shadow: 0 6px 16px rgba(184, 76, 255, 0.35);
+    transition: all 0.25s ease;
+    width: fit-content;
+  }
+
+  .discord-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(184, 76, 255, 0.45);
   }
 
   .menu-section{
@@ -243,11 +260,12 @@
     .container{ min-height:unset; }
   }
 
-  /* ======= MOBILE UI ======= */
+  /* ======= MOBILE UI - CẢI THIỆN THÊM ======= */
   @media (max-width:480px){
     body {
       padding: 10px;
       align-items: flex-start;
+      padding-bottom: 80px; /* Thêm padding bottom để tránh overlap với bottom nav */
     }
     .container {
       width: 100%;
@@ -264,8 +282,12 @@
     }
     .tab-btn {
       font-size: 12px;
-      padding: 10px;
+      padding: 12px 8px; /* Tăng padding cho touch target */
       letter-spacing: 0.5px;
+      min-height: 44px; /* Đảm bảo touch target >= 44px */
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .silent-legit,
     .bypass {
@@ -273,17 +295,46 @@
       gap: 14px;
     }
     .silent-header h1,
-    .bypass-left h1 {
+    .bypass-left h1,
+    .bypass-right h1 {
       font-size: 26px;
       text-align: center;
     }
     .price-grid {
       grid-template-columns: repeat(2, 1fr);
+      gap: 12px; /* Giảm gap cho mobile */
+    }
+    .price-item {
+      padding: 12px 8px; /* Giảm padding */
+      font-size: 12px;
+    }
+    .price-term { font-size: 11px; }
+    .price-cost { font-size: 16px; }
+    .info-panel {
+      padding: 16px;
+      min-height: auto;
+    }
+    .info-text {
+      font-size: 12px;
+    }
+    .bypass-price-item {
+      padding: 10px 12px;
+      font-size: 12px;
     }
     .btn-cta {
       width: 100%;
       text-align: center;
+      padding: 12px;
+      min-height: 44px; /* Touch target */
+      font-size: 12px;
     }
+    .discord-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      text-align: center;
+    }
+    /* Bottom floating menu for mobile - Cải thiện vị trí và style */
     .menu-section {
       position: fixed;
       bottom: 0;
@@ -291,26 +342,82 @@
       width: 100%;
       justify-content: center;
       gap: 20px;
-      background: rgba(0, 0, 0, 0.65);
+      background: rgba(0, 0, 0, 0.85); /* Tăng opacity cho dễ đọc hơn */
       border-top: 1px solid rgba(184,76,255,0.2);
       backdrop-filter: blur(10px);
       z-index: 999;
-      padding: 10px;
+      padding: 12px 10px;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.3); /* Thêm shadow để nổi bật */
     }
     .menu-list { display: none; }
     .contact { display: none; }
+
+    /* mobile bottom nav buttons - Cải thiện touch và style */
+    .mobile-nav {
+      display:flex;
+      gap:16px; /* Tăng gap */
+      align-items:center;
+      width: 100%;
+      justify-content: center;
+    }
+    .mobile-nav button {
+      background:transparent;
+      color:#fff;
+      border:0;
+      padding:12px 20px; /* Tăng padding cho touch */
+      border-radius:12px;
+      font-weight:700;
+      cursor:pointer;
+      font-family:'Orbitron',sans-serif;
+      font-size: 14px;
+      min-height: 48px; /* Touch target lớn hơn */
+      flex: 1;
+      max-width: 150px;
+      transition: all 0.2s ease;
+    }
+    .mobile-nav button.active {
+      background: linear-gradient(90deg, rgba(184,76,255,0.12), rgba(127,60,255,0.06));
+      box-shadow:0 6px 18px rgba(184,76,255,0.12);
+      color:#fff;
+      transform: scale(1.05);
+    }
+    .mobile-nav button:hover,
+    .mobile-nav button:active {
+      transform: scale(0.98);
+    }
+
+    /* Ẩn tabs-header trên mobile vì dùng bottom nav */
+    .tabs-header {
+      display: none;
+    }
+
+    /* Đảm bảo tab-content có padding bottom trên mobile */
+    .tab-content {
+      padding-bottom: 20px;
+    }
+  }
+
+  /* Cải thiện cho tablet (max-width 768px) */
+  @media (max-width:768px) and (min-width:481px) {
+    .price-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .tab-btn {
+      padding: 14px 16px;
+      font-size: 13px;
+    }
   }
 </style>
 </head>
 <body>
   <div class="container">
-    <div class="tabs-header">
-      <button class="tab-btn active" onclick="switchTab('silent', this)">SILENT LEGIT</button>
-      <button class="tab-btn" onclick="switchTab('bypass', this)">BYPASS UID</button>
+    <div class="tabs-header" role="tablist" aria-label="Chuyển tab">
+      <button class="tab-btn active" onclick="switchTab('silent', this)" role="tab" aria-selected="true">SILENT LEGIT</button>
+      <button class="tab-btn" onclick="switchTab('bypass', this)" role="tab">BYPASS UID</button>
     </div>
 
     <!-- SILENT -->
-    <div class="tab-content active" id="silent">
+    <div class="tab-content active" id="silent" role="tabpanel">
       <div class="silent-legit">
         <div class="silent-main">
           <div class="silent-header">
@@ -345,7 +452,7 @@
     </div>
 
     <!-- BYPASS -->
-    <div class="tab-content" id="bypass">
+    <div class="tab-content" id="bypass" role="tabpanel" aria-hidden="true">
       <div class="bypass">
         <div class="bypass-left">
           <h1>BYPASS <span>UID</span></h1>
@@ -371,12 +478,12 @@
             Good prices, fast service, support, fast activation. All this in nyx cvn.
           </div>
 
-          <a class="discord-btn" href="https://discord.gg/4hYce2XZTb" target="_blank">Discord.gg|4hYce2XZTb</a>
+          <a class="discord-btn" href="https://discord.gg/4hYce2XZTb" target="_blank" rel="noopener noreferrer">Discord.gg|4hYce2XZTb</a>
         </div>
       </div>
     </div>
 
-    <div class="menu-section">
+    <div class="menu-section" aria-hidden="false">
       <ul class="menu-list">
         <li class="menu-item">DPI</li>
         <li class="menu-item">MENU IOS/ADR</li>
@@ -386,31 +493,89 @@
         <li class="menu-item">FixLag</li>
         <li class="menu-item">Cài Win</li>
       </ul>
+
       <div class="contact">
-        <a class="phone" href="Dép Lào 09..//05/17//51/;'53" target="_blank" style="color:var(--neon); font-weight:800; text-decoration:none;">Zalo : 0905175153 </a>
+        <a class="phone" href="tel:0905175153" style="color:var(--neon); font-weight:800; text-decoration:none;">Zalo : 0905175153</a>
         <div class="note" style="color:var(--muted)">Designed by hoanganh</div>
+      </div>
+
+      <!-- Mobile bottom nav (visible only on small screens) -->
+      <div class="mobile-nav">
+        <button id="mobileSilentBtn" class="active" onclick="switchTab('silent', this)">SILENT</button>
+        <button id="mobileBypassBtn" onclick="switchTab('bypass', this)">BYPASS</button>
       </div>
     </div>
   </div>
 
 <script>
   function switchTab(tabName, btn){
-    document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-    const el = document.getElementById(tabName);
-    if(el) el.classList.add('active');
-    if(btn && btn.classList) btn.classList.add('active');
+    // tab buttons & contents
+    const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
+    const tabContents = Array.from(document.querySelectorAll('.tab-content'));
+
+    tabBtns.forEach(b=>{
+      const isTarget = b.textContent.trim().toLowerCase().includes(tabName.toLowerCase());
+      b.classList.toggle('active', isTarget);
+      b.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+    });
+
+    tabContents.forEach(c=>{
+      const isTarget = c.id === tabName;
+      c.classList.toggle('active', isTarget);
+      c.setAttribute('aria-hidden', isTarget ? 'false' : 'true');
+    });
+
+    // mobile bottom nav sync
+    const mbSilent = document.getElementById('mobileSilentBtn');
+    const mbBypass = document.getElementById('mobileBypassBtn');
+    if(mbSilent && mbBypass){
+      mbSilent.classList.toggle('active', tabName === 'silent');
+      mbBypass.classList.toggle('active', tabName === 'bypass');
+    }
   }
 
+  // keyboard left/right navigation
   document.addEventListener('keydown', (e)=>{
     const tabs = Array.from(document.querySelectorAll('.tab-btn'));
     const activeIndex = tabs.findIndex(t=>t.classList.contains('active'));
     if(e.key === 'ArrowRight'){
       const next = tabs[(activeIndex+1)%tabs.length];
-      if(next) switchTab(next.textContent.trim().toLowerCase().includes('bypass') ? 'bypass' : 'silent', next);
+      if(next) next.click();
     } else if(e.key === 'ArrowLeft'){
       const prev = tabs[(activeIndex-1 + tabs.length)%tabs.length];
-      if(prev) switchTab(prev.textContent.trim().toLowerCase().includes('bypass') ? 'bypass' : 'silent', prev);
+      if(prev) prev.click();
+    }
+  });
+
+  // show mobile nav area when on small screens
+  function toggleMobileNavVisibility(){
+    const mq = window.matchMedia('(max-width:480px)');
+    const mobileNav = document.querySelector('.menu-section .mobile-nav');
+    const menuList = document.querySelector('.menu-list');
+    const contact = document.querySelector('.contact');
+    const tabsHeader = document.querySelector('.tabs-header');
+    if(!mobileNav) return;
+    if(mq.matches){
+      mobileNav.style.display = 'flex';
+      if(menuList) menuList.style.display = 'none';
+      if(contact) contact.style.display = 'none';
+      if(tabsHeader) tabsHeader.style.display = 'none'; // Ẩn tabs header trên mobile
+    } else {
+      mobileNav.style.display = 'none';
+      if(menuList) menuList.style.display = 'flex';
+      if(contact) contact.style.display = 'block';
+      if(tabsHeader) tabsHeader.style.display = 'flex';
+    }
+  }
+
+  window.addEventListener('resize', toggleMobileNavVisibility);
+  window.addEventListener('load', ()=>{
+    toggleMobileNavVisibility();
+    // ensure aria states are consistent at load
+    const activeTab = document.querySelector('.tab-btn.active');
+    if(activeTab){
+      const tabName = activeTab.textContent.trim().toLowerCase().includes('bypass') ? 'bypass' : 'silent';
+      switchTab(tabName, activeTab);
     }
   });
 </script>
