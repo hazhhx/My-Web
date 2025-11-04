@@ -509,7 +509,6 @@
 
 <script>
   function switchTab(tabName, btn){
-    // tab buttons & contents
     const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
     const tabContents = Array.from(document.querySelectorAll('.tab-content'));
 
@@ -524,8 +523,6 @@
       c.classList.toggle('active', isTarget);
       c.setAttribute('aria-hidden', isTarget ? 'false' : 'true');
     });
-
-    // mobile bottom nav sync
     const mbSilent = document.getElementById('mobileSilentBtn');
     const mbBypass = document.getElementById('mobileBypassBtn');
     if(mbSilent && mbBypass){
@@ -533,8 +530,6 @@
       mbBypass.classList.toggle('active', tabName === 'bypass');
     }
   }
-
-  // keyboard left/right navigation
   document.addEventListener('keydown', (e)=>{
     const tabs = Array.from(document.querySelectorAll('.tab-btn'));
     const activeIndex = tabs.findIndex(t=>t.classList.contains('active'));
@@ -546,8 +541,6 @@
       if(prev) prev.click();
     }
   });
-
-  // show mobile nav area when on small screens
   function toggleMobileNavVisibility(){
     const mq = window.matchMedia('(max-width:480px)');
     const mobileNav = document.querySelector('.menu-section .mobile-nav');
@@ -559,7 +552,7 @@
       mobileNav.style.display = 'flex';
       if(menuList) menuList.style.display = 'none';
       if(contact) contact.style.display = 'none';
-      if(tabsHeader) tabsHeader.style.display = 'none'; // Ẩn tabs header trên mobile
+      if(tabsHeader) tabsHeader.style.display = 'none';
     } else {
       mobileNav.style.display = 'none';
       if(menuList) menuList.style.display = 'flex';
@@ -571,7 +564,6 @@
   window.addEventListener('resize', toggleMobileNavVisibility);
   window.addEventListener('load', ()=>{
     toggleMobileNavVisibility();
-    // ensure aria states are consistent at load
     const activeTab = document.querySelector('.tab-btn.active');
     if(activeTab){
       const tabName = activeTab.textContent.trim().toLowerCase().includes('bypass') ? 'bypass' : 'silent';
